@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SignalDesk Trading Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="control-panel" aria-label="Signal controls">
+          <div class="brand-lockup">
+            <div class="brand-mark">SD</div>
+            <div>
+              <p class="eyebrow">SignalDesk</p>
+              <h1>Smart trading signal assistant</h1>
+            </div>
+          </div>
+
+          <form id="signal-form" class="signal-form">
+            <label>
+              Symbol
+              <input id="symbol" type="text" value="BTC-USD" autocomplete="off" spellcheck="false" />
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Market
+                <select id="market">
+                  <option value="auto" selected>Auto</option>
+                  <option value="crypto">Crypto</option>
+                  <option value="stock">Stock</option>
+                  <option value="forex">Forex</option>
+                </select>
+              </label>
+              <label>
+                Timeframe
+                <select id="timeframe">
+                  <option value="15m">15 min</option>
+                  <option value="1h" selected>1 hour</option>
+                  <option value="4h">4 hour</option>
+                  <option value="1d">1 day</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Risk tolerance
+              <input id="risk" type="range" min="1" max="5" value="3" />
+            </label>
+
+            <button type="submit" class="primary-action">
+              <span>Analyze signal</span>
+              <span aria-hidden="true">&gt;</span>
+            </button>
+          </form>
+
+          <div class="disclaimer">
+            Uses live provider data: Binance for crypto candles/order book, Yahoo Finance for stock/forex candles, and crypto fear/greed sentiment. Educational signal modeling only.
+          </div>
+        </aside>
+
+        <section class="main-panel" aria-live="polite">
+          <header class="status-bar">
+            <div>
+              <p class="eyebrow" id="analysis-time">Ready</p>
+              <h2 id="asset-title">BTC-USD / Crypto</h2>
+            </div>
+            <div id="signal-badge" class="signal-badge hold">
+              <span id="signal-word">HOLD</span>
+              <small id="confidence">64% confident</small>
+            </div>
+          </header>
+
+          <section class="trade-strip">
+            <article>
+              <span>Entry</span>
+              <strong id="entry-price">$0.00</strong>
+            </article>
+            <article>
+              <span>Take profit</span>
+              <strong id="take-profit">$0.00</strong>
+            </article>
+            <article>
+              <span>Stop loss</span>
+              <strong id="stop-loss">$0.00</strong>
+            </article>
+            <article>
+              <span>Best window</span>
+              <strong id="time-window">Next 2-4 candles</strong>
+            </article>
+            <article>
+              <span>Exit horizon</span>
+              <strong id="exit-window">Target dependent</strong>
+            </article>
+          </section>
+
+          <section class="chart-area">
+            <div class="chart-head">
+              <div>
+                <p class="eyebrow">Price, VWAP, EMA stack</p>
+                <h3 id="chart-title">Live market structure</h3>
+              </div>
+              <div class="quote-pill" id="last-price">$0.00</div>
+            </div>
+            <canvas id="price-chart" width="1200" height="520" aria-label="Price chart"></canvas>
+          </section>
+
+          <section class="insight-grid">
+            <article class="score-card">
+              <div>
+                <span>Liquidity</span>
+                <strong id="liquidity-score">0</strong>
+              </div>
+              <p id="liquidity-copy">Volume, spread, and depth are being evaluated.</p>
+              <div class="meter"><span id="liquidity-meter"></span></div>
+            </article>
+            <article class="score-card">
+              <div>
+                <span>Momentum</span>
+                <strong id="momentum-score">0</strong>
+              </div>
+              <p id="momentum-copy">RSI, MACD, and stochastic pressure are being evaluated.</p>
+              <div class="meter"><span id="momentum-meter"></span></div>
+            </article>
+            <article class="score-card">
+              <div>
+                <span>Trend</span>
+                <strong id="trend-score">0</strong>
+              </div>
+              <p id="trend-copy">EMA alignment, Bollinger location, and ADX are being evaluated.</p>
+              <div class="meter"><span id="trend-meter"></span></div>
+            </article>
+            <article class="score-card">
+              <div>
+                <span>Sentiment</span>
+                <strong id="sentiment-score">0</strong>
+              </div>
+              <p id="sentiment-copy">Fear/greed and headline tone proxy are being evaluated.</p>
+              <div class="meter"><span id="sentiment-meter"></span></div>
+            </article>
+          </section>
+
+          <section class="details-grid">
+            <article class="detail-panel">
+              <h3>Indicator snapshot</h3>
+              <dl id="indicator-list"></dl>
+            </article>
+            <article class="detail-panel">
+              <h3>Support and resistance</h3>
+              <dl id="levels-list"></dl>
+            </article>
+            <article class="detail-panel wide">
+              <h3>Signal rationale</h3>
+              <ul id="rationale-list"></ul>
+            </article>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
